@@ -24,15 +24,6 @@
     <meta charset='utf-8'>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-    <link rel="icon" href="{{ '/assets/images/favicon/favicon-32x32.png' | relative_url }}" type="image/x-icon" />
-    <link rel="alternate" hreflang="tr" href="{{ tr_url | absolute_url }}">
-    <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
-    <link rel="alternate" hreflang="x-default" href="{{ tr_url | absolute_url }}">
-    <link rel="alternate" type="application/atom+xml" title="nzyhacks" href="{{ feed_url | relative_url }}">
     <script>
       (function () {
         try {
@@ -42,6 +33,16 @@
         } catch (e) {}
       })();
     </script>
+    <style>html{background:#fdf7fa}html[data-theme="dark"]{background:#1c151f}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="icon" href="{{ '/assets/images/favicon/favicon-32x32.png' | relative_url }}" type="image/x-icon" />
+    <link rel="alternate" hreflang="tr" href="{{ tr_url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ tr_url | absolute_url }}">
+    <link rel="alternate" type="application/atom+xml" title="nzyhacks" href="{{ feed_url | relative_url }}">
 
     {% include head-custom.html %}
     {% seo %}
@@ -943,7 +944,14 @@
         if (!items.length || !('IntersectionObserver' in window)) return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        items.forEach(function (item) { item.classList.add('reveal-ready'); });
+        // Cards already on screen at load show immediately; only the ones
+        // further down animate in as they scroll into view.
+        var pending = Array.prototype.filter.call(items, function (item) {
+          var rect = item.getBoundingClientRect();
+          return rect.height === 0 || rect.top > window.innerHeight;
+        });
+        if (!pending.length) return;
+        pending.forEach(function (item) { item.classList.add('reveal-ready'); });
         var observer = new IntersectionObserver(function (entries) {
           var visible = entries.filter(function (e) { return e.isIntersecting; });
           visible.forEach(function (entry, i) {
@@ -958,7 +966,7 @@
             }, delay + 650);
           });
         }, { rootMargin: '0px 0px -8% 0px' });
-        items.forEach(function (item) { observer.observe(item); });
+        pending.forEach(function (item) { observer.observe(item); });
       })();
     </script>
 
