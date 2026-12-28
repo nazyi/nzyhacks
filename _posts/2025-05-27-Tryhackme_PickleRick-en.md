@@ -118,7 +118,7 @@ We see there's a file here called second ingredients. However, we can't view the
 Let's research cat-like commands and try our luck again. I'm able to get the output with the following command.  
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> less ‘/home/rick/second ingredients’
+<span class="highlight">nzy@kali$</span> less '/home/rick/second ingredients'
 </div>
 <div style="text-align: center;">
   <img loading="lazy" src="{{ '/assets/images/tryhackme_picklerick/el.webp' | relative_url }}" width="150" height="50" alt="The second ingredient content viewed with the less command">

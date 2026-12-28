@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Blog
+description: "Blog posts on Wi-Fi, identity management, corporate security, and security tools."
 lang: en
 permalink: /en/bloglar
 translation_url: /bloglar

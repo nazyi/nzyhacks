@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Modül Çözümleri
+description: "Cisco Ethical Hacker kursunun modül modül Türkçe notları ve lab çözümleri."
 translation_url: /en/modul-cozumler
 ---
 

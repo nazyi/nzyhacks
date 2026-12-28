@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Etiketler
+description: "Sitedeki bütün yazılar, konu etiketlerine göre gruplanmış hâlde."
 translation_url: /en/tags
 ---
 

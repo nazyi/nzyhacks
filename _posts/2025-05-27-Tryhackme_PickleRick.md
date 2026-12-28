@@ -116,7 +116,7 @@ Burada second ingredients isimli bir dosya olduğunu görüntülüyoruz. Fakat b
 Cat benzeri komutları araştırıp şansımızı tekrardan deneyelim. Aşağıdaki komut ile çıktıya ulaşabiliyorum.  
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> less ‘/home/rick/second ingredients’
+<span class="highlight">nzy@kali$</span> less '/home/rick/second ingredients'
 </div>
 <div style="text-align: center;">
   <img loading="lazy" src="{{ '/assets/images/tryhackme_picklerick/el.webp' | relative_url }}" width="150" height="50" alt="less komutuyla görüntülenen ikinci malzeme içeriği">

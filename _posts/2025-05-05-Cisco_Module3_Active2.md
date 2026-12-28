@@ -75,7 +75,7 @@ ifconfig üzerinde 10.6.6.1 ip adresinin interface ismini bir kenara not alalım
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 Yukarıda yaptığımız gibi sniff fonksiyonu ağı dinlemeye yaramaktadır. Fakat default olarak eth0 interface’ini dinlediğinden bahsetmiştik. Bu sefer bu komutta belirli bir interface üzerinden dinleme yapıyoruz. Br-internal ise virtual makineler için köprü interface idir.
@@ -96,7 +96,7 @@ Trafiği görüntülemek için ilk öncelikle bir değişkene kaydedip sonrasın
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.summary()
+<span class="highlight">kali@kali</span> a=_<br>a.summary()
 </div>
 
 **Step 3: Examine the collected packets**
@@ -105,7 +105,7 @@ Scapy üzerinden yine br-internal isimli interface’imizi dinlemeye alalım. Fa
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”,filter=”ICMP”,count=10)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal",filter="icmp",count=10)
 </div>
 
 Farklı bir sekmeye giderek 10.6.6.23 IP adresine ping atalım.
@@ -119,7 +119,7 @@ Scapy terminaline gelerek kaç tane ICMP paketinin yakalandığını görebilirs
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()
 </div>
 
 \*nsummary() ve summary() benzer fakat farklı komutlardır. nsummary() komutu birden fazla paketi görüntülemeye yararken summary() komutu yalnızca tek paketi görüntülemeye yarar.
@@ -128,7 +128,7 @@ Eğer paket hakkında daha fazla bilgi istersiniz paket numaralarının başınd
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a\[2\]
+<span class="highlight">kali@kali</span> a[2]
 </div>
 
 <div style="text-align: center;">
@@ -139,7 +139,7 @@ Bu çıktıları pcap dosyası olarak kaydedip Wireshark üzerinde de inceleyebi
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> wrpcap(“capture1.pcap”, a)
+<span class="highlight">kali@kali</span> wrpcap("capture1.pcap", a)
 </div> 
 
 Kaydedilen pcap dosyasını Wireshark üzerinde inceleyebiliriz.
@@ -158,7 +158,7 @@ Scapy terminali üzerinde “br-internal” isimli interface’i dinlemeye başl
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 Dinlemeye başladıktan sonra yeni bir terminal açıp sudo izniyle birlikte tekrardan bir Scapy terminali açalım. Burada kendi ICMP paketimizi oluşturup 10.6.6.23 IP adresine göndereceğiz.
@@ -184,7 +184,7 @@ Bu çıktıyı kaydedip içeriğini inceleyelim.
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()<br>a\[2\]
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()<br>a[2]
 </div>
 
 \*Bu tür ICMP paketleri genelde hedefin **ulaşılabilir olup olmadığını test etmek** için kullanılır.
@@ -195,7 +195,7 @@ Bu çıktıyı kaydedip içeriğini inceleyelim.
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 Diğer Scapy terminaline geçelim ve paketi oluşturmaya başlayalım.
@@ -216,7 +216,7 @@ Komutu gönderdikten sonra dinleme terminali üzerinden CTRL + C yaparak dinleme
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()<br>a\[2\]<br>a\[3\]
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()<br>a[2]<br>a[3]
 </div>
 
 <div style="text-align: center;">

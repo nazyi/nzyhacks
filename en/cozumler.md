@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Write-ups
+description: "Hack The Box, TryHackMe, CyberExam, and DVWA write-ups, plus Cisco Ethical Hacker module notes."
 lang: en
 permalink: /en/cozumler
 translation_url: /cozumler

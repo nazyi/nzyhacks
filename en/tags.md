@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Tags
+description: "All posts on the site, grouped by topic tag."
 lang: en
 permalink: /en/tags
 translation_url: /etiketler

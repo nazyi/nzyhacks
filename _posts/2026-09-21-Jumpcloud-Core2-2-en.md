@@ -6,7 +6,7 @@ description: "The second part of the second lesson of the JumpCloud University C
 tool: JumpCloud
 logo: "/assets/images/blog_icon/jumpcloud.png"
 author: nazy
-title: JumpCloud Core 2.2 - Creating Users
+title: JumpCloud Core 2.2 - Adding Users Manually and via CSV
 tags: [JumpCloud, Identity Management]
 order: 3
 permalink: /en/Jumpcloud-Core2-2

@@ -5,7 +5,7 @@ description: "JumpCloud University Core kursunun ikinci dersinin ikinci bölüm�
 tool: JumpCloud
 logo: "/assets/images/blog_icon/jumpcloud.png"
 author: nazy
-title: JumpCloud Core 2.2 - Kullanıcı Oluşturma
+title: JumpCloud Core 2.2 - Manuel ve CSV ile Kullanıcı Ekleme
 tags: [JumpCloud, Identity Management]
 order: 3
 translation_url: /en/Jumpcloud-Core2-2
@@ -54,7 +54,7 @@ Aktif durumda bir kullanıcı oluştururken, JumpCloud size kullanıcı şifresi
 
 Kullanıcıyı tıkladıktan sonra sağ yukarıdaki **Actions** menüsündeki aksiyonlardan bahsedelim:
 
-- **Add to User Group**: Tıklediğiniz toplu kişileri bir kullanıcı grubuna ekler.
+- **Add to User Group**: Seçtiğiniz kişileri toplu olarak bir kullanıcı grubuna ekler.
 - **Send Activation Mail**: Seçtiğiniz kişiye aktivasyon e-postası gönderir.
 - **Send Password Reset Mail**: Sadece aktif olan kullanıcılar için geçerlidir. Şifre sıfırlama e-postası gönderir.
 - **Force Password Change**: JumpCloud'un kontrol ettiği bütün uygulamalardan hemen atarak, kullanıcıyı bir sonraki girişinde şifresini değiştirmeye zorlar.

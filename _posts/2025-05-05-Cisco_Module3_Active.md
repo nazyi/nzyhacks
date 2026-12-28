@@ -165,13 +165,13 @@ Bir ağda dosya, klasör ve yazıcı paylaşan sistemleri tespit etmeye Network 
 Bir sistemde çalışan uygulamaları ve işletim sistemlerini daha detaylı tanımlamak ve ek bilgi öğrenmek için;
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sC  target\_ip
+<span class="highlight">kali@kali</span> nmap -sC  target_ip
 </div> 
   
 Eğer hem daha detaylı bilgi hem de işletim sistemi tespiti de istersen;
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sC -sV -0  target\_ip
+<span class="highlight">kali@kali</span> nmap -sC -sV -O  target_ip
 </div> 
 
 Ve tablo ile nmap smb enum scriptleri hakkında bilgi vermek istedim.
@@ -191,13 +191,13 @@ Ve tablo ile nmap smb enum scriptleri hakkında bilgi vermek istedim.
 SMB üzerinden bilgi çekmek için bir farklı tool olan enum4linux da vardır.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> enum4linux target\_ip
+<span class="highlight">kali@kali</span> enum4linux target_ip
 </div> 
  
 Başka bir örnek smbclient toolu.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> smbclient -L target\_ip<br><span class="highlight">kali@kali</span> smbclient  //target\_ip/user
+<span class="highlight">kali@kali</span> smbclient -L target_ip<br><span class="highlight">kali@kali</span> smbclient  //target_ip/user
 </div> 
 
 ##### Web Page Enumeration/Web Application Enumeration
@@ -205,7 +205,7 @@ Başka bir örnek smbclient toolu.
 Hedef host üzerinde bir web server çalıştığını belirlersek, saldırı ara yüzünü belirlemek için nmap scripti olan http-enum scriptini kullanabiliriz. Bu script sayesinde klasör veya dosya pathlerini brute-force kullanarak bulabiliriz.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sV –script=http-enum -p 80 target\_ip
+<span class="highlight">kali@kali</span> nmap -sV --script=http-enum -p 80 target_ip
 </div>  
 
 Bahsedilmesi gereken bir farklı tool ise Nikto aracıdır. Nikto, açık kaynak kodlu web zafiyetlerini tarayan bir araçtır. Basit bir nikto kullanım komutuna aşağıda yer almaktadır.
@@ -219,7 +219,7 @@ Bahsedilmesi gereken bir farklı tool ise Nikto aracıdır. Nikto, açık kaynak
 Uzaktaki bir sistemde çalışan servislerin (hizmetlerin) belirlenmesi işlemidir. Aşağıdaki komut ile uzaktaki bir Windows sisteminde hangi servislerin çalıştığını detaylı olarak tespit etmek mümkündür.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap –script smb-enum-process.nse -p 445 –script-args smbuser=user , smbpass=pass
+<span class="highlight">kali@kali</span> nmap --script smb-enum-processes.nse -p 445 --script-args smbuser=user,smbpass=pass target_ip
 </div> 
 
 ##### Exploring Enumeration via Packet Crafting
@@ -229,7 +229,7 @@ Paket oluşturarak bilgi toplama yaparken, Scapy en çok tercih edilen toollar a
 Örnek, malicious\_payload ile ICMP paketi oluşturmak için aşağıdaki komutu kullanabiliriz.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> send(IP(dst=”192.168.88.251”)/ICMP()/”malicious\_payload”)
+<span class="highlight">kali@kali</span> send(IP(dst="192.168.88.251")/ICMP()/"malicious_payload")
 </div>
 
 Bu paketi gönderirken aynı sırada tshark ile kendi ağımızı dinlersek ICMP paket isteğini görüntüleyebiliriz. 
@@ -313,7 +313,7 @@ Daha önce de bahsettiğimiz gibi nmap içinde bazı scriptler sayesinde istenil
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap –script smb-enum-users.nse -p139,445 10.6.6.23
+<span class="highlight">kali@kali</span> nmap --script smb-enum-users.nse -p139,445 10.6.6.23
 </div> 
 
 <div style="text-align: center;">

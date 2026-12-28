@@ -344,6 +344,8 @@
 
         var COPY_LABEL = '{{ t.code_copy_aria }}';
         var COPY_ALL_LABEL = '{{ t.code_copy_all_aria }}';
+        var COPY_OUTPUT_LABEL = '{{ t.code_copy_output_aria }}';
+        var FLAG_LABEL = '{{ t.code_flag_aria }}';
         var COPY_ICON = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
         var CHECK_ICON = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -407,9 +409,11 @@
           lines.push(current);
 
           var commands = [];
+          var allText = [];
           lines.forEach(function (nodes) {
             var text = nodes.map(function (n) { return n.textContent; }).join('').trim();
             if (!text) return;
+            allText.push(text.replace(/\s+/g, ' '));
             var span = document.createElement('span');
             span.className = 'tw-line';
             win.insertBefore(span, nodes[0]);
@@ -425,6 +429,7 @@
             });
             if (promptIndex === -1) {
               span.classList.add('tw-out');
+              if (/^[0-9a-f]{32}$/.test(text)) hideFlag(span);
               return;
             }
             span.classList.add('tw-cmd');
@@ -437,9 +442,35 @@
             }
           });
 
-          if (commands.length) {
-            win.appendChild(makeCopyButton('code-copy-all', COPY_ALL_LABEL, function () { return commands.join('\n'); }));
+          // Output-only windows have no commands, so copy their text instead.
+          var copyLines = commands.length ? commands : allText;
+          if (copyLines.length) {
+            win.appendChild(makeCopyButton('code-copy-all', commands.length ? COPY_ALL_LABEL : COPY_OUTPUT_LABEL, function () { return copyLines.join('\n'); }));
           }
+        }
+
+        // CTF flags stay blurred until the reader asks to see them.
+        function hideFlag(line) {
+          var flag = document.createElement('span');
+          var value = document.createElement('span');
+          value.setAttribute('aria-hidden', 'true');
+          while (line.firstChild) value.appendChild(line.firstChild);
+          flag.className = 'tw-flag';
+          flag.setAttribute('role', 'button');
+          flag.setAttribute('tabindex', '0');
+          flag.setAttribute('aria-label', FLAG_LABEL);
+          flag.title = FLAG_LABEL;
+          flag.appendChild(value);
+          line.appendChild(flag);
+          function reveal() {
+            flag.className = 'tw-flag is-shown';
+            ['role', 'tabindex', 'aria-label', 'title'].forEach(function (a) { flag.removeAttribute(a); });
+            value.removeAttribute('aria-hidden');
+          }
+          flag.addEventListener('click', reveal);
+          flag.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); }
+          });
         }
 
         function play(win) {
@@ -447,7 +478,7 @@
           win.classList.add('tw-ready');
           var delay = 300;
           lines.forEach(function (line) {
-            if (line.classList.contains('tw-cmd')) {
+            if (line.classList.contains('tw-cmd') && !line.classList.contains('tw-long')) {
               var dur = Math.min(Number(line.style.getPropertyValue('--tw-steps')) * 45, 1600);
               line.style.setProperty('--tw-width', line.scrollWidth + 'px');
               line.style.setProperty('--tw-dur', dur + 'ms');
@@ -458,7 +489,7 @@
                 line.classList.add('tw-done');
               }, delay);
             } else {
-              setTimeout(function () { line.classList.add('tw-shown'); }, delay);
+              setTimeout(function () { line.classList.add('tw-shown', 'tw-done'); }, delay);
               delay += 90;
             }
           });
@@ -472,6 +503,10 @@
         windows.forEach(setup);
         if (reduced || !('IntersectionObserver' in window)) return;
 
+        // Wrapped commands can't be typed out on one line; mark them before hiding.
+        document.querySelectorAll('.code-window .tw-cmd').forEach(function (line) {
+          if (line.offsetHeight > parseFloat(getComputedStyle(line).lineHeight) * 1.5) line.classList.add('tw-long');
+        });
         windows.forEach(function (win) { win.classList.add('tw-ready'); });
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {

@@ -41,6 +41,8 @@ A short introduction to the fundamentals of corporate cybersecurity, the CIA tri
 4. **Respond**: Response to a potential threat.
 5. **Recover**: Restoring a compromised system.
 
+CSF 2.0, published in 2024, added a sixth function: **Govern**, which covers setting the cybersecurity strategy, roles, and policies. The diagram below shows the five functions of the previous version.
+
 <div style="text-align: center;">
   <img loading="lazy" src="{{ '/assets/images/kurumsal/nist.webp' | relative_url }}" width="700" height="420" alt="Diagram showing the five core functions of the NIST Cybersecurity Framework">
 </div>
@@ -65,8 +67,9 @@ A short introduction to the fundamentals of corporate cybersecurity, the CIA tri
 4. **Exploitation**: The attacker gaining unauthorized access by exploiting the weakness.
 5. **Installation**: Persisting on the system and advancing the attack.
 6. **Command and Control (C2)**: Remotely managing malicious activities.
+7. **Actions on Objectives**: The attacker achieving their actual goal. E.g. stealing data, encrypting or damaging the system.
 
 <div style="text-align: center;">
-  <img loading="lazy" src="{{ '/assets/images/kurumsal/cyberkill.webp' | relative_url }}" width="600" height="400" alt="Diagram showing the six stages of the Cyber Kill Chain">
+  <img loading="lazy" src="{{ '/assets/images/kurumsal/cyberkill.webp' | relative_url }}" width="600" height="400" alt="Diagram showing the seven stages of the Cyber Kill Chain">
 </div>
 

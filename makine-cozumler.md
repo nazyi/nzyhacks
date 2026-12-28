@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Makine Çözümleri
+description: "Hack The Box, TryHackMe, CyberExam ve DVWA makinelerinin adım adım çözümleri."
 translation_url: /en/makine-cozumler
 ---
 

@@ -1,5 +1,5 @@
 - term: "Add to User Group"
-  def: "Tıklediğiniz toplu kişileri bir kullanıcı grubuna ekler."
+  def: "Seçtiğiniz kişileri toplu olarak bir kullanıcı grubuna ekler."
 - term: "Send Activation Mail"
   def: "Seçtiğiniz kişiye aktivasyon e-postası gönderir."
 - term: "Send Password Reset Mail"

@@ -103,7 +103,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 8px;
   height: 116px;
 }
 
@@ -111,7 +111,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .site-title a {
@@ -258,7 +258,18 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-primary-strong);
 }
 
-@include media-max-width(780px) {
+/* Menu tek satira sigsin diye bosluklar daralir, daha darda acilir menuye gecilir */
+@include media-max-width(1120px) {
+  .header-menu li {
+    margin-left: 4px;
+  }
+
+  .header-menu a {
+    padding: 10px 11px;
+  }
+}
+
+@include media-max-width(1020px) {
   .nav-toggle {
     display: flex;
   }
@@ -344,6 +355,50 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--color-primary-soft);
   color: var(--color-primary-strong);
   text-decoration: none;
+}
+
+/* Telefonda logo ve dugmeler yan yana sigsin */
+@include media-max-width(480px) {
+  .header-flex {
+    height: 76px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .site-icon {
+    height: 56px;
+    margin-right: 8px;
+  }
+
+  .site-title h1 {
+    font-size: 1.25em;
+  }
+}
+
+@include media-max-width(360px) {
+  .header-flex,
+  .header-actions {
+    gap: 4px;
+  }
+
+  .site-icon {
+    height: 44px;
+    margin-right: 4px;
+  }
+
+  .site-title h1 {
+    font-size: 1.1em;
+  }
+
+  .nav-toggle,
+  .theme-toggle,
+  .search-toggle,
+  .lang-toggle {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 /* Site geneli arama
@@ -722,6 +777,14 @@ code {
 
 .feature-card.fade-in-right {
   transform: translateX(60px);
+}
+
+/* Dar ekranda yandan gelen kartlar sayfayi yana kaydirmasin, alttan gelsin */
+@include media-max-width(1140px) {
+  .feature-card.fade-in-left,
+  .feature-card.fade-in-right {
+    transform: translateY(40px);
+  }
 }
 
 .feature-card.visible {
@@ -1569,7 +1632,8 @@ a.post-lesson-link:hover {
   font-size: 0.86em;
   line-height: 1.75;
   overflow-x: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .code-window::before {
@@ -1612,11 +1676,34 @@ a.post-lesson-link:hover {
 
 .code-window .tw-line {
   display: inline-block;
+  max-width: 100%;
   vertical-align: top;
+}
+
+/* Satir sonundaki kopyala butonuna yer birakir */
+.code-window .tw-line.tw-cmd {
+  max-width: calc(100% - 36px);
 }
 
 .code-window .tw-out {
   color: #b3a9bb;
+}
+
+.code-window .tw-flag:not(.is-shown) {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(248, 201, 218, 0.14);
+  cursor: pointer;
+
+  > span {
+    filter: blur(6px);
+    user-select: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(248, 201, 218, 0.28);
+  }
 }
 
 .code-window.tw-ready .tw-line {
@@ -1627,6 +1714,7 @@ a.post-lesson-link:hover {
   opacity: 1;
   overflow: hidden;
   width: 0;
+  white-space: nowrap;
 }
 
 .code-window .tw-line.tw-shown {
@@ -1640,6 +1728,17 @@ a.post-lesson-link:hover {
 
 .code-window .tw-line.tw-cmd.tw-done {
   width: auto;
+  white-space: normal;
+}
+
+/* Birden fazla satira sigan komutlar yazilmak yerine belirir */
+.code-window.tw-ready .tw-line.tw-cmd.tw-long {
+  width: auto;
+  white-space: normal;
+}
+
+.code-window.tw-ready .tw-line.tw-long:not(.tw-done) {
+  opacity: 0;
 }
 
 .code-window .tw-caret {

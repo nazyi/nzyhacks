@@ -88,7 +88,7 @@ Google bağlantısı yapmak için:
 - **User Management > Cloud Directories**
 - **+** işaretine basarak **Google Workspace** seçeneğini seçin.
 - Dizine isim verdikten sonra global admin hesabına giriş yapın.
-- **Start Manuel Import** butonuna tıklayın.
+- **Start Manual Import** butonuna tıklayın.
 
 <div style="text-align: center;">
   <img loading="lazy" src="{{ '/assets/images/jumpcloud_core2/google-import-users-panel.webp' | relative_url }}" width="1000" height="389" alt="Google Cloud Directory detay paneli, Import Users bölümü ve Start Manual Import butonu">

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Documentation
+description: "Step-by-step setup, usage, and troubleshooting notes for JumpCloud and Trend Micro Vision One."
 lang: en
 permalink: /en/dokumantasyon
 translation_url: /dokumantasyon

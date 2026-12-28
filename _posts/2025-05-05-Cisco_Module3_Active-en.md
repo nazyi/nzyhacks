@@ -167,13 +167,13 @@ Detecting systems that share files, folders, and printers on a network is called
 To more thoroughly identify the applications and operating systems running on a system and to learn additional information;
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sC  target\_ip
+<span class="highlight">kali@kali</span> nmap -sC  target_ip
 </div> 
   
 If you want both more detailed information and operating system detection;
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sC -sV -0  target\_ip
+<span class="highlight">kali@kali</span> nmap -sC -sV -O  target_ip
 </div> 
 
 And I wanted to give some information about nmap smb enum scripts with a table.
@@ -193,13 +193,13 @@ And I wanted to give some information about nmap smb enum scripts with a table.
 There's also a different tool for extracting information via SMB, called enum4linux.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> enum4linux target\_ip
+<span class="highlight">kali@kali</span> enum4linux target_ip
 </div> 
  
 Another example is the smbclient tool.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> smbclient -L target\_ip<br><span class="highlight">kali@kali</span> smbclient  //target\_ip/user
+<span class="highlight">kali@kali</span> smbclient -L target_ip<br><span class="highlight">kali@kali</span> smbclient  //target_ip/user
 </div> 
 
 ##### Web Page Enumeration/Web Application Enumeration
@@ -207,7 +207,7 @@ Another example is the smbclient tool.
 If we determine that a web server is running on the target host, we can use the nmap script http-enum to identify the attack surface. Thanks to this script, we can find folder or file paths using brute force.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sV –script=http-enum -p 80 target\_ip
+<span class="highlight">kali@kali</span> nmap -sV --script=http-enum -p 80 target_ip
 </div>  
 
 Another tool worth mentioning is Nikto. Nikto is a tool that scans for open-source web vulnerabilities. A simple usage command for nikto is below.
@@ -221,7 +221,7 @@ Another tool worth mentioning is Nikto. Nikto is a tool that scans for open-sour
 This is the process of identifying the services running on a remote system. With the command below, it's possible to identify in detail which services are running on a remote Windows system.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap –script smb-enum-process.nse -p 445 –script-args smbuser=user , smbpass=pass
+<span class="highlight">kali@kali</span> nmap --script smb-enum-processes.nse -p 445 --script-args smbuser=user,smbpass=pass target_ip
 </div> 
 
 ##### Exploring Enumeration via Packet Crafting
@@ -231,7 +231,7 @@ When gathering information by crafting packets, Scapy is among the most preferre
 For example, we can use the command below to craft an ICMP packet with malicious\_payload.
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> send(IP(dst=”192.168.88.251”)/ICMP()/”malicious\_payload”)
+<span class="highlight">kali@kali</span> send(IP(dst="192.168.88.251")/ICMP()/"malicious_payload")
 </div>
 
 If we listen to our own network with tshark while sending this packet at the same time, we can view the ICMP packet request.
@@ -315,7 +315,7 @@ As mentioned before, some scripts within nmap allow you to get more detailed inf
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap –script smb-enum-users.nse -p139,445 10.6.6.23
+<span class="highlight">kali@kali</span> nmap --script smb-enum-users.nse -p139,445 10.6.6.23
 </div> 
 
 <div style="text-align: center;">

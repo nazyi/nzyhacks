@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Dokümantasyon
+description: "JumpCloud ve Trend Micro Vision One için adım adım kurulum, kullanım ve sorun giderme notları."
 translation_url: /en/dokumantasyon
 ---
 

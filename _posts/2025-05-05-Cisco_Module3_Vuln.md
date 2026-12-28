@@ -110,7 +110,7 @@ CVSS skoru 4 veya daha yüksek olan sistemde olan zafiyetleri taramak için aşa
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> nmap -sV –script vulners –script-args mincvss=4 10.6.6.23
+<span class="highlight">kali@kali</span> nmap -sV --script vulners --script-args mincvss=4 10.6.6.23
 </div>
 
 <div style="text-align: center;">

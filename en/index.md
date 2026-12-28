@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+description: "Naz's journey in IT and cybersecurity: CTF write-ups, module notes, and documentation for enterprise tools."
 lang: en
 permalink: /en/
 translation_url: /

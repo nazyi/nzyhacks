@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Hakkımda
+description: "Naz kimdir, bu siteyi neden açtı ve IT ile siber güvenlik hakkında neler yazıyor?"
 translation_url: /en/hakkimda
 ---
 

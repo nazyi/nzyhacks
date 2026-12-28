@@ -1,9 +1,9 @@
 - key: responsible
   term: "Responsible"
-  def: "Who is responsible for the work?"
+  def: "Who does the work?"
 - key: accountable
   term: "Accountable"
-  def: "Who manages the work?"
+  def: "Who answers for the outcome?"
 - key: consulted
   term: "Consulted"
   def: "Who do we ask about how the work should be done?"

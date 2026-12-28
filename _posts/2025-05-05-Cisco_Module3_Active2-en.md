@@ -77,7 +77,7 @@ Let's note down the interface name for the 10.6.6.1 IP address in ifconfig. Let'
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 As we did above, the sniff function is used to listen to the network. But as we mentioned, by default it listens on the eth0 interface. This time, we're listening on a specific interface with this command. Br-internal is the bridge interface for the virtual machines.
@@ -98,7 +98,7 @@ To view the traffic, we can first save it to a variable and then view it.
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.summary()
+<span class="highlight">kali@kali</span> a=_<br>a.summary()
 </div>
 
 **Step 3: Examine the collected packets**
@@ -107,7 +107,7 @@ Let's again listen on our interface named br-internal via Scapy. But this time, 
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”,filter=”ICMP”,count=10)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal",filter="icmp",count=10)
 </div>
 
 Let's go to a different tab and ping the IP address 10.6.6.23.
@@ -121,7 +121,7 @@ Going to the Scapy terminal, you can see how many ICMP packets were captured. An
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()
 </div>
 
 \*nsummary() and summary() are similar but different commands. The nsummary() command is used to view multiple packets, while the summary() command is used to view only a single packet.
@@ -130,7 +130,7 @@ If you want more information about a packet, you can get information by typing t
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a\[2\]
+<span class="highlight">kali@kali</span> a[2]
 </div>
 
 <div style="text-align: center;">
@@ -141,7 +141,7 @@ We can save these outputs as a pcap file and examine them in Wireshark as well. 
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> wrpcap(“capture1.pcap”, a)
+<span class="highlight">kali@kali</span> wrpcap("capture1.pcap", a)
 </div> 
 
 We can examine the saved pcap file in Wireshark.
@@ -160,7 +160,7 @@ Let's start listening on the interface named "br-internal" via the Scapy termina
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 After starting to listen, let's open a new terminal and open another Scapy terminal with sudo permission. Here, we'll craft our own ICMP packet and send it to the IP address 10.6.6.23.
@@ -186,7 +186,7 @@ Let's save this output and examine its content.
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()<br>a\[2\]
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()<br>a[2]
 </div>
 
 \*This type of ICMP packet is generally used to **test whether the target is reachable**.
@@ -197,7 +197,7 @@ Now it's time to create and send a TCP SYN packet. Again, as we did at the start
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> sniff(iface=”br-internal”)
+<span class="highlight">kali@kali</span> sniff(iface="br-internal")
 </div>
 
 Let's switch to the other Scapy terminal and start creating the packet.
@@ -218,7 +218,7 @@ After sending the command, let's stop listening by pressing CTRL + C on the list
 
 <div class="code-window">
 <br>
-<span class="highlight">kali@kali</span> a=\_<br>a.nsummary()<br>a\[2\]<br>a\[3\]
+<span class="highlight">kali@kali</span> a=_<br>a.nsummary()<br>a[2]<br>a[3]
 </div>
 
 <div style="text-align: center;">

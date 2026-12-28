@@ -63,11 +63,11 @@ Komutu girdikten sonra bir süre bekliyoruz ki paketler aksın, biz de BSSID gib
   <img loading="lazy" src="{{ '/assets/images/cyberexam_unhidden/air2.webp' | relative_url }}" width="600" height="200" alt="airodump-ng wlan0mon komutunun yakaladığı BSSID listesi">
 </div>
 
-Komut bir süre çalıştıktan sonra bir BSSID değer yakalıyoruz. Bu değer etraftaki bir kablosuz erişim noktasına ait olan MAC adresidir. Bu adresimizi şimdi dinlemeye alacağız. Bulduğumuz BSSID değerini komuta vermek için –bssid parametresi, hangi kanal üzerindeyse o kanalı belirtmek için -c parametresini, çıktıyı bir dosyaya kaydetmek için -w parametresini kullanacağız.
+Komut bir süre çalıştıktan sonra bir BSSID değer yakalıyoruz. Bu değer etraftaki bir kablosuz erişim noktasına ait olan MAC adresidir. Bu adresimizi şimdi dinlemeye alacağız. Bulduğumuz BSSID değerini komuta vermek için `--bssid` parametresi, hangi kanal üzerindeyse o kanalı belirtmek için -c parametresini, çıktıyı bir dosyaya kaydetmek için -w parametresini kullanacağız.
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> airodump-ng –bssid 0A:F6:14:E7:8A:6B -c 6 -w capture wlan0mon
+<span class="highlight">nzy@kali$</span> airodump-ng --bssid 0A:F6:14:E7:8A:6B -c 6 -w capture wlan0mon
 </div>
 
 <div style="text-align: center;">
@@ -88,7 +88,7 @@ Deauth saldırısı bir cihazı zorla ağdan koparmak demektir. Bu saldırıyı 
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> aireplay-ng –deauth 10 -a 0A:F6:14:E7:8A:6B -c 6 7E:F4:4D:D9:5B:31 wlan0mon
+<span class="highlight">nzy@kali$</span> aireplay-ng --deauth 10 -a 0A:F6:14:E7:8A:6B -c 7E:F4:4D:D9:5B:31 wlan0mon
 </div>
 
 <div style="text-align: center;">

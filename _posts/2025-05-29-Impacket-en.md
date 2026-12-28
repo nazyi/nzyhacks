@@ -52,7 +52,7 @@ Used to run commands via Windows Management Instrumentation (WMI). It's used as 
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 wmiexec.py [domain]/[username]:[password]@[target\_ip] <br>
+<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 wmiexec.py [domain]/[username]:[password]@[target_ip] <br>
 </div>
 
 <div style="text-align: center;">
@@ -65,7 +65,7 @@ A Python script that sends an ICMP (Internet Control Message Protocol) ping pack
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 ping.py [src_ip][target\_ip] <br>
+<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 ping.py [src_ip] [target_ip] <br>
 </div>
 
 <div style="text-align: center;">
@@ -78,7 +78,7 @@ You can access SAM and LSA data, hash dumps from NTDS.dit, and more, by dumping 
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 secretsdump.py [domain]/[username]:[password]@[target\_ip] <br>
+<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 secretsdump.py [domain]/[username]:[password]@[target_ip] <br>
 </div>
 
 <div style="text-align: center;">
@@ -91,7 +91,7 @@ The SAM database is a database on Windows operating systems that stores hashes o
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 samrdump.py [domain]/[username]:[password]@[target\_ip] <br>
+<span class="highlight">nzy@kali [~/impacket/examples]$</span> python3 samrdump.py [domain]/[username]:[password]@[target_ip] <br>
 </div>
 
 <div style="text-align: center;">

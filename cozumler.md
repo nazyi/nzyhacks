@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Çözümler
+description: "Hack The Box, TryHackMe, CyberExam ve DVWA makine çözümleri ile Cisco Ethical Hacker modül notları."
 translation_url: /en/cozumler
 ---
 

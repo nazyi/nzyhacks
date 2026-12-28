@@ -1,6 +1,7 @@
 ---
 layout: default
 title: About
+description: "Who Naz is, why this site exists, and what it covers in IT and cybersecurity."
 lang: en
 permalink: /en/hakkimda
 translation_url: /hakkimda

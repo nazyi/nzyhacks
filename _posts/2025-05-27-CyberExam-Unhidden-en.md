@@ -65,11 +65,11 @@ After entering the command, we wait a while for packets to flow so we can captur
   <img loading="lazy" src="{{ '/assets/images/cyberexam_unhidden/air2.webp' | relative_url }}" width="600" height="200" alt="List of BSSIDs captured by the airodump-ng wlan0mon command">
 </div>
 
-After the command has been running for a while, we capture a BSSID value. This value is the MAC address belonging to a nearby wireless access point. We're now going to start listening on this address. To pass the BSSID value we found to the command, we'll use the –bssid parameter, the -c parameter to specify the channel it's on, and the -w parameter to save the output to a file.
+After the command has been running for a while, we capture a BSSID value. This value is the MAC address belonging to a nearby wireless access point. We're now going to start listening on this address. To pass the BSSID value we found to the command, we'll use the `--bssid` parameter, the -c parameter to specify the channel it's on, and the -w parameter to save the output to a file.
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> airodump-ng –bssid 0A:F6:14:E7:8A:6B -c 6 -w capture wlan0mon
+<span class="highlight">nzy@kali$</span> airodump-ng --bssid 0A:F6:14:E7:8A:6B -c 6 -w capture wlan0mon
 </div>
 
 <div style="text-align: center;">
@@ -90,7 +90,7 @@ A deauth attack means forcibly disconnecting a device from the network. We'll ca
 
 <div class="code-window">
 <br>
-<span class="highlight">nzy@kali$</span> aireplay-ng –deauth 10 -a 0A:F6:14:E7:8A:6B -c 6 7E:F4:4D:D9:5B:31 wlan0mon
+<span class="highlight">nzy@kali$</span> aireplay-ng --deauth 10 -a 0A:F6:14:E7:8A:6B -c 7E:F4:4D:D9:5B:31 wlan0mon
 </div>
 
 <div style="text-align: center;">

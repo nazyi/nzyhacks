@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Bloglar
+description: "Wi-Fi, kimlik yönetimi, kurumsal güvenlik ve güvenlik araçları üzerine Türkçe blog yazıları."
 translation_url: /en/bloglar
 ---
 
