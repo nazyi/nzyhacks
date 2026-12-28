@@ -1,0 +1,39 @@
+start: symptom
+nodes:
+  - id: symptom
+    text: "Does the app open as administrator but not as a standard user, or does its installation stop halfway?"
+    options:
+      - label: "Yes"
+        next: logs
+      - label: "No, the symptoms are different"
+        next: other
+  - id: logs
+    text: "In the **Search / Detection logs** tab, is there a **Deny / Blocked** entry with the **Malware Behavior Blocking** rule for this app's path in the last 24 hours?"
+    options:
+      - label: "Yes, there is"
+        next: trust
+      - label: "No, there isn't"
+        next: no-log
+  - id: trust
+    text: "Are you sure where the app came from, and have you checked its digital signature?"
+    options:
+      - label: "Yes, I trust it"
+        next: fix
+      - label: "No, I'm not sure"
+        next: stop
+  - id: fix
+    result: true
+    tone: fix
+    text: "Behavior Monitoring is most likely blocking the app. In the relevant policy, add the app's full `.exe` path under **Behavior Monitoring > Exceptions**, click **Deploy**, then try again as a standard user."
+  - id: stop
+    result: true
+    tone: neutral
+    text: "Don't add an exception yet, the block may be justified. First verify where the file came from and check its digital signature."
+  - id: no-log
+    result: true
+    tone: neutral
+    text: "The logs don't show a block from Behavior Monitoring. Double-check the device name and time range; if there's still no entry, look at file permissions and the firewall."
+  - id: other
+    result: true
+    tone: neutral
+    text: "Your symptoms don't match the scenario in this post, so the issue may have another cause. It's still worth checking your security software's logs."

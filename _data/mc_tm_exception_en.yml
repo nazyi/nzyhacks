@@ -1,0 +1,9 @@
+question: "An app you trust is being blocked. Which one is the safest to add to the Exceptions list?"
+options:
+  - text: 'C:\'
+    correct: false
+  - text: 'The entire C:\ExampleApp\ folder'
+    correct: false
+  - text: 'C:\ExampleApp\example.exe'
+    correct: true
+    explain: "This way you allow only this app. If you allowed the whole folder, a malicious file placed there later could also run without being blocked."

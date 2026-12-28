@@ -1,0 +1,9 @@
+question: "Güvendiğiniz bir uygulama engelleniyor. Exceptions listesine hangisini eklemek en güvenlisi?"
+options:
+  - text: 'C:\'
+    correct: false
+  - text: 'C:\OrnekUygulama\ klasörünün tamamı'
+    correct: false
+  - text: 'C:\OrnekUygulama\ornek.exe'
+    correct: true
+    explain: "Böylece yalnızca bu uygulamaya izin verirsiniz. Klasörün tamamına izin verseydiniz, oraya sonradan giren zararlı bir dosya da engellenmeden çalışabilirdi."

@@ -1,0 +1,39 @@
+start: symptom
+nodes:
+  - id: symptom
+    text: "Uygulama yönetici olarak açılıp normal kullanıcıyla açılmıyor mu, ya da kurulumu yarım mı kalıyor?"
+    options:
+      - label: "Evet"
+        next: logs
+      - label: "Hayır, belirtiler farklı"
+        next: other
+  - id: logs
+    text: "**Search / Detection logs** sekmesinde, son 24 saatte bu uygulamanın yolu için **Malware Behavior Blocking** kuralıyla **Deny / Blocked** kaydı var mı?"
+    options:
+      - label: "Evet, var"
+        next: trust
+      - label: "Hayır, yok"
+        next: no-log
+  - id: trust
+    text: "Uygulamanın kaynağından eminsiniz ve dijital imzasını kontrol ettiniz mi?"
+    options:
+      - label: "Evet, güveniyorum"
+        next: fix
+      - label: "Hayır, emin değilim"
+        next: stop
+  - id: fix
+    result: true
+    tone: fix
+    text: "Uygulamayı büyük ihtimalle Behavior Monitoring engelliyor. İlgili policy'de **Behavior Monitoring > Exceptions** sekmesine uygulamanın tam `.exe` yolunu ekleyip **Deploy** edin, sonra normal kullanıcıyla tekrar deneyin."
+  - id: stop
+    result: true
+    tone: neutral
+    text: "Şimdilik exception eklemeyin, engelleme haklı olabilir. Önce dosyanın nereden geldiğini ve dijital imzasını doğrulayın."
+  - id: no-log
+    result: true
+    tone: neutral
+    text: "Loglarda Behavior Monitoring kaynaklı bir engelleme görünmüyor. Cihaz adını ve zaman aralığını tekrar kontrol edin; kayıt yine yoksa dosya izinlerine ve firewall'a bakın."
+  - id: other
+    result: true
+    tone: neutral
+    text: "Belirtiler bu yazıdaki senaryoya uymuyor, sorunun başka bir sebebi olabilir. Yine de güvenlik yazılımınızın loglarına göz atmakta fayda var."
