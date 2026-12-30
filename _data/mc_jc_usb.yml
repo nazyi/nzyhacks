@@ -1,0 +1,9 @@
+question: "Bu policy'lerden biri uygulanmış bir bilgisayara USB mouse ve USB bellek taktınız. Ne olmasını beklersiniz?"
+options:
+  - text: "İkisi de engellenir"
+    correct: false
+  - text: "Mouse çalışır, USB bellek engellenir"
+    correct: true
+    explain: "Bu policy'ler USB portunu değil, depolama aygıtlarına erişimi kısıtlar. Bu yüzden testlerde mouse çalışmaya devam etti."
+  - text: "İkisi de çalışır"
+    correct: false

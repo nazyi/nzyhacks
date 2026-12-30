@@ -1,0 +1,59 @@
+start: device
+nodes:
+  - id: device
+    text: "What did you plug in?"
+    options:
+      - label: "USB flash drive"
+        next: os
+      - label: "Mouse or keyboard"
+        next: input
+      - label: "SSD, phone, or another device"
+        next: other
+  - id: os
+    text: "Which operating system is the computer running?"
+    options:
+      - label: "Windows"
+        next: win
+      - label: "macOS"
+        next: mac
+  - id: win
+    text: "Does the USB flash drive appear as a drive in Windows?"
+    options:
+      - label: "No, it doesn't"
+        next: ok
+      - label: "Yes, it does"
+        next: check
+  - id: mac
+    text: "What happened after you unplugged the USB flash drive and plugged it back in?"
+    options:
+      - label: "I got a block notification and can't access it in Finder"
+        next: ok
+      - label: "I can still access it"
+        next: check
+  - id: input
+    text: "Does the mouse or keyboard work?"
+    options:
+      - label: "Yes"
+        next: input-ok
+      - label: "No"
+        next: input-bad
+  - id: ok
+    result: true
+    tone: fix
+    text: "The policy is working as expected. Don't forget to check that your mouse and keyboard still work too."
+  - id: check
+    result: true
+    tone: neutral
+    text: "The policy may not be applied on this device. Check that the device is assigned to the right policy and that the policy has reached it, then unplug the USB flash drive and plug it back in."
+  - id: input-ok
+    result: true
+    tone: fix
+    text: "This is the expected result: the policy only restricts storage devices."
+  - id: input-bad
+    result: true
+    tone: neutral
+    text: "Mice and keyboards weren't affected by these policies in my tests. Try the device on another computer first, then look at the other policies assigned to this one."
+  - id: other
+    result: true
+    tone: neutral
+    text: "I didn't test these devices. Other device classes may need additional settings, so try it on a single test device first."

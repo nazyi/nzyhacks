@@ -1,0 +1,59 @@
+start: device
+nodes:
+  - id: device
+    text: "Taktığınız aygıt ne?"
+    options:
+      - label: "USB bellek"
+        next: os
+      - label: "Mouse veya klavye"
+        next: input
+      - label: "SSD, telefon veya başka bir aygıt"
+        next: other
+  - id: os
+    text: "Bilgisayarın işletim sistemi ne?"
+    options:
+      - label: "Windows"
+        next: win
+      - label: "macOS"
+        next: mac
+  - id: win
+    text: "USB bellek Windows'ta sürücü olarak görünüyor mu?"
+    options:
+      - label: "Hayır, görünmüyor"
+        next: ok
+      - label: "Evet, görünüyor"
+        next: check
+  - id: mac
+    text: "USB belleği çıkarıp tekrar taktıktan sonra ne oldu?"
+    options:
+      - label: "Engelleme bildirimi geldi, Finder'dan erişilemiyor"
+        next: ok
+      - label: "Hâlâ erişebiliyorum"
+        next: check
+  - id: input
+    text: "Mouse veya klavye çalışıyor mu?"
+    options:
+      - label: "Evet"
+        next: input-ok
+      - label: "Hayır"
+        next: input-bad
+  - id: ok
+    result: true
+    tone: fix
+    text: "Policy beklendiği gibi çalışıyor. Mouse ve klavyenin de sorunsuz çalıştığını kontrol etmeyi unutmayın."
+  - id: check
+    result: true
+    tone: neutral
+    text: "Policy bu cihazda uygulanmamış olabilir. Cihazın doğru policy'ye bağlı olduğunu ve policy'nin cihaza ulaştığını kontrol edin, sonra USB belleği çıkarıp tekrar takın."
+  - id: input-ok
+    result: true
+    tone: fix
+    text: "Bu beklenen sonuç: policy yalnızca depolama aygıtlarını kısıtlar."
+  - id: input-bad
+    result: true
+    tone: neutral
+    text: "Testlerimde mouse ve klavye bu policy'lerden etkilenmedi. Önce aygıtı başka bir bilgisayarda deneyin, sonra cihaza bağlı diğer policy'lere bakın."
+  - id: other
+    result: true
+    tone: neutral
+    text: "Bu aygıtları test etmedim. Farklı aygıt sınıfları ek ayarlar gerektirebilir, bu yüzden önce tek bir test cihazında deneyin."

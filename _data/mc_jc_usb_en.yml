@@ -1,0 +1,9 @@
+question: "You plug a USB mouse and a USB flash drive into a computer that has one of these policies applied. What do you expect to happen?"
+options:
+  - text: "Both are blocked"
+    correct: false
+  - text: "The mouse works, the USB flash drive is blocked"
+    correct: true
+    explain: "These policies restrict access to storage devices, not the USB port itself. That's why the mouse kept working in the tests."
+  - text: "Both work"
+    correct: false

@@ -29,21 +29,40 @@ Kurumsal araçlarla ilgili kurulum, yapılandırma ve kullanım notlarımı bu s
     {% for grup in gruplar %}
       {% assign tool_slug = grup.name | slugify %}
       <div class="doc-tab-panel{% if forloop.first %} active{% endif %}" id="doc-tab-{{ tool_slug }}">
-        {% assign walkthrough_items = grup.items | where_exp: "item", "item.doc_type != 'troubleshooting'" %}
+        {% assign walkthrough_items = grup.items | where_exp: "item", "item.doc_type != 'troubleshooting'" | where_exp: "item", "item.doc_type != 'guide'" %}
+        {% assign guide_items = grup.items | where: "doc_type", "guide" %}
+        {% assign show_guides = false %}
+        {% if guide_items.size > 0 or grup.name == "JumpCloud" %}{% assign show_guides = true %}{% endif %}
         {% assign troubleshooting_items = grup.items | where: "doc_type", "troubleshooting" %}
-        {% if troubleshooting_items.size > 0 %}
+        {% if troubleshooting_items.size > 0 or show_guides %}
           <div class="doc-tabs doc-tabs-sub">
             <div class="doc-tab-buttons">
-              <button type="button" class="doc-tab-btn active" data-tab="doc-subtab-{{ tool_slug }}-walkthrough">Dokümantasyon</button>
+              <button type="button" class="doc-tab-btn active" data-tab="doc-subtab-{{ tool_slug }}-walkthrough">{% if grup.name == "JumpCloud" %}Core Eğitimi{% else %}Dokümantasyon{% endif %}</button>
+              {% if show_guides %}
+              <button type="button" class="doc-tab-btn" data-tab="doc-subtab-{{ tool_slug }}-guide">Rehberler</button>
+              {% endif %}
+              {% if troubleshooting_items.size > 0 %}
               <button type="button" class="doc-tab-btn" data-tab="doc-subtab-{{ tool_slug }}-troubleshooting">Sorun Giderme</button>
+              {% endif %}
             </div>
             <div class="doc-tab-content">
               <div class="doc-tab-panel active" id="doc-subtab-{{ tool_slug }}-walkthrough">
                 {% include solution-list.html posts=walkthrough_items %}
               </div>
+              {% if show_guides %}
+              <div class="doc-tab-panel" id="doc-subtab-{{ tool_slug }}-guide">
+                {% if guide_items.size > 0 %}
+                {% include solution-list.html posts=guide_items %}
+                {% else %}
+                <p>Yakında JumpCloud rehberleri burada olacak. 🌸</p>
+                {% endif %}
+              </div>
+              {% endif %}
+              {% if troubleshooting_items.size > 0 %}
               <div class="doc-tab-panel" id="doc-subtab-{{ tool_slug }}-troubleshooting">
                 {% include solution-list.html posts=troubleshooting_items %}
               </div>
+              {% endif %}
             </div>
           </div>
         {% else %}

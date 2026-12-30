@@ -18,6 +18,9 @@ layout: default
       {% if page.tool and page.doc_type == 'troubleshooting' %}
         {% assign tool_slug = page.tool | slugify %}
         {% assign back_url = '/en/dokumantasyon#doc-subtab-' | append: tool_slug | append: '-troubleshooting' %}
+      {% elsif page.tool and page.doc_type == 'guide' %}
+        {% assign tool_slug = page.tool | slugify %}
+        {% assign back_url = '/en/dokumantasyon#doc-subtab-' | append: tool_slug | append: '-guide' %}
       {% elsif page.tool %}
         {% assign tool_slug = page.tool | slugify %}
         {% assign back_url = '/en/dokumantasyon#doc-tab-' | append: tool_slug %}
@@ -42,6 +45,9 @@ layout: default
       {% if page.tool and page.doc_type == 'troubleshooting' %}
         {% assign tool_slug = page.tool | slugify %}
         {% assign back_url = '/dokumantasyon#doc-subtab-' | append: tool_slug | append: '-troubleshooting' %}
+      {% elsif page.tool and page.doc_type == 'guide' %}
+        {% assign tool_slug = page.tool | slugify %}
+        {% assign back_url = '/dokumantasyon#doc-subtab-' | append: tool_slug | append: '-guide' %}
       {% elsif page.tool %}
         {% assign tool_slug = page.tool | slugify %}
         {% assign back_url = '/dokumantasyon#doc-tab-' | append: tool_slug %}
@@ -68,8 +74,12 @@ layout: default
     {% assign lesson_posts = site.posts | where: "lang", lang | where: "categories", "dokumantasyon" | where: "tool", page.tool | where: "doc_type", "troubleshooting" | sort: "order" %}
     {% assign nav_prev_label = t.part_prev %}
     {% assign nav_next_label = t.part_next %}
+  {% elsif page.doc_type == 'guide' %}
+    {% assign lesson_posts = site.posts | where: "lang", lang | where: "categories", "dokumantasyon" | where: "tool", page.tool | where: "doc_type", "guide" | sort: "order" %}
+    {% assign nav_prev_label = t.guide_prev %}
+    {% assign nav_next_label = t.guide_next %}
   {% else %}
-    {% assign lesson_posts = site.posts | where: "lang", lang | where: "categories", "dokumantasyon" | where: "tool", page.tool | where_exp: "p", "p.doc_type != 'troubleshooting'" | sort: "order" %}
+    {% assign lesson_posts = site.posts | where: "lang", lang | where: "categories", "dokumantasyon" | where: "tool", page.tool | where_exp: "p", "p.doc_type != 'troubleshooting'" | where_exp: "p", "p.doc_type != 'guide'" | sort: "order" %}
     {% assign nav_prev_label = t.part_prev %}
     {% assign nav_next_label = t.part_next %}
   {% endif %}
@@ -146,6 +156,11 @@ layout: default
                 <div class="machine-card-field">
                   <span class="machine-card-label">{{ t.card_type }}</span>
                   <span class="machine-card-value">{{ t.card_troubleshooting }}</span>
+                </div>
+              {% elsif page.doc_type == 'guide' %}
+                <div class="machine-card-field">
+                  <span class="machine-card-label">{{ t.card_type }}</span>
+                  <span class="machine-card-value">{{ t.card_guide }}</span>
                 </div>
               {% else %}
                 <div class="machine-card-field">
